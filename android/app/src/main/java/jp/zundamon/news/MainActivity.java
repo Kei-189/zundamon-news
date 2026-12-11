@@ -22,6 +22,7 @@ import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
+import android.widget.TextClock;
 import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
@@ -68,7 +69,7 @@ public class MainActivity extends Activity {
     private TextView tvDate, tvTitle, tvSummary, tvStatus, tvPos, tvDur, tvNotice, btnSpeed, batteryBanner;
     private SeekBar seek;
     private ImageButton btnPlay;
-    private LinearLayout list;
+    private TextView tvWeatherIcon, tvWeatherMain, tvWeatherTemp, tvWeatherDiff, tvWeatherComment;
 
     private final Runnable ticker = new Runnable() {
         @Override public void run() {
@@ -151,6 +152,7 @@ public class MainActivity extends Activity {
         boolean exempt = pm != null && pm.isIgnoringBatteryOptimizations(getPackageName());
         batteryBanner.setVisibility(exempt ? View.GONE : View.VISIBLE);
         render();
+        loadWeather();
     }
 
     @Override
@@ -327,7 +329,6 @@ public class MainActivity extends Activity {
         btnPlay.setImageResource(playing ? R.drawable.ic_pause : R.drawable.ic_play);
         btnPlay.setContentDescription(playing ? "一時停止" : "再生");
         updateProgress();
-        renderList();
     }
 
     private String statusLabel(Episode ep) {
@@ -368,37 +369,55 @@ public class MainActivity extends Activity {
         tvDur.setText(fmt(dur));
     }
 
-    private void renderList() {
-        list.removeAllViews();
-        for (int i = 0; i < episodes.size(); i++) {
-            Episode ep = episodes.get(i);
-            boolean sel = selected != null && selected.guid.equals(ep.guid);
+    // ---------------------------------------------------------------- weather
 
-            LinearLayout row = new LinearLayout(this);
-            row.setOrientation(LinearLayout.VERTICAL);
-            row.setPadding(dp(16), dp(12), dp(16), dp(12));
-            row.setBackground(rounded(sel ? GREEN_LIGHT : CARD, 14, sel ? GREEN : 0));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-            lp.bottomMargin = dp(8);
-            row.setLayoutParams(lp);
-
-            String meta = ep.dateLabel();
-            if (ep.durationSec > 0) meta += "・" + ep.durationLabel();
-            meta += "・" + statusLabel(ep);
-            TextView m = text(meta, 12, SUB, false);
-            TextView t = text(ep.title, 15, TEXT, true);
-            t.setMaxLines(2);
-            t.setEllipsize(TextUtils.TruncateAt.END);
-            row.addView(m);
-            row.addView(t);
-            row.setOnClickListener(v -> {
-                selected = ep;
-                summaryExpanded = false;
-                play(ep);
-                render();
+    /** 画面を開いたときだけ天気を取得（30分以内ならキャッシュ）。裏では通信しない。 */
+    private void loadWeather() {
+        Weather cached = Weather.cached(this);
+        if (cached != null) showWeather(cached, Weather.isFresh(this) ? null : "更新中…");
+        else showWeather(null, "天気を取得中…");
+        if (Weather.isFresh(this)) return;
+        io.execute(() -> {
+            Weather w = null;
+            try {
+                w = Weather.fetch(this);
+            } catch (Exception ignored) {
+            }
+            final Weather result = w;
+            ui.post(() -> {
+                if (isFinishing()) return;
+                if (result != null) showWeather(result, null);
+                else showWeather(Weather.cached(this), "天気を取得できなかったのだ（電波を確認してほしいのだ）");
             });
-            list.addView(row);
+        });
+    }
+
+    private void showWeather(Weather w, String note) {
+        if (tvWeatherMain == null) return;
+        if (w == null) {
+            tvWeatherIcon.setText("");
+            tvWeatherMain.setText(note != null ? note : "");
+            tvWeatherTemp.setText("");
+            tvWeatherDiff.setText("");
+            tvWeatherComment.setText("");
+            return;
         }
+        tvWeatherIcon.setText(w.icon());
+        String main = w.label();
+        if (w.rainPct >= 0) main += "　降水確率 " + w.rainPct + "%";
+        tvWeatherMain.setText(main);
+        tvWeatherTemp.setText(String.format(Locale.JAPAN, "最高 %.0f℃　/　最低 %.0f℃", w.max, w.min));
+        double d = w.diffMax();
+        double dMin = w.min - w.yMin;
+        tvWeatherDiff.setText(String.format(Locale.JAPAN, "昨日との差　最高 %s　/　最低 %s", signed(d), signed(dMin)));
+        tvWeatherDiff.setTextColor(d >= 1 ? 0xFFD9622B : d <= -1 ? 0xFF2F7BC0 : SUB);
+        tvWeatherComment.setText(note != null ? note : w.comment());
+    }
+
+    private static String signed(double v) {
+        long r = Math.round(v * 10);
+        if (r == 0) return "±0℃";
+        return String.format(Locale.JAPAN, "%+.1f℃", r / 10.0);
     }
 
     // ---------------------------------------------------------------- UI building
@@ -536,12 +555,64 @@ public class MainActivity extends Activity {
         card.addView(speedRow);
 
         // 一覧
-        TextView listHead = text("これまでの回", 15, TEXT, true);
-        listHead.setPadding(dp(4), dp(24), 0, dp(10));
-        root.addView(listHead);
-        list = new LinearLayout(this);
-        list.setOrientation(LinearLayout.VERTICAL);
-        root.addView(list);
+        // 時計と天気
+        LinearLayout info = new LinearLayout(this);
+        info.setOrientation(LinearLayout.VERTICAL);
+        info.setPadding(dp(20), dp(16), dp(20), dp(18));
+        info.setBackground(rounded(CARD, 20, 0));
+        info.setElevation(dp(2));
+        LinearLayout.LayoutParams il = new LinearLayout.LayoutParams(-1, -2);
+        il.topMargin = dp(16);
+        root.addView(info, il);
+
+        LinearLayout clockRow = new LinearLayout(this);
+        clockRow.setGravity(Gravity.BOTTOM);
+        TextClock clock = new TextClock(this);
+        clock.setFormat24Hour("H:mm");
+        clock.setFormat12Hour("H:mm");
+        clock.setTextSize(TypedValue.COMPLEX_UNIT_SP, 52);
+        clock.setTextColor(TEXT);
+        clock.setTypeface(Typeface.DEFAULT_BOLD);
+        clock.setIncludeFontPadding(false);
+        clockRow.addView(clock);
+        TextClock date = new TextClock(this);
+        date.setFormat24Hour("M月d日(E)");
+        date.setFormat12Hour("M月d日(E)");
+        date.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        date.setTextColor(SUB);
+        date.setPadding(dp(12), 0, 0, dp(8));
+        clockRow.addView(date);
+        info.addView(clockRow);
+
+        View sep = new View(this);
+        sep.setBackgroundColor(0xFFE6ECE0);
+        LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-1, dp(1));
+        sl.topMargin = dp(12);
+        sl.bottomMargin = dp(12);
+        info.addView(sep, sl);
+
+        TextView place = text("今日の" + Weather.PLACE, 13, GREEN, true);
+        info.addView(place);
+        LinearLayout wRow = new LinearLayout(this);
+        wRow.setGravity(Gravity.CENTER_VERTICAL);
+        wRow.setPadding(0, dp(4), 0, 0);
+        tvWeatherIcon = text("", 40, TEXT, false);
+        tvWeatherIcon.setPadding(0, 0, dp(14), 0);
+        wRow.addView(tvWeatherIcon);
+        LinearLayout wText = new LinearLayout(this);
+        wText.setOrientation(LinearLayout.VERTICAL);
+        tvWeatherMain = text("", 18, TEXT, true);
+        tvWeatherTemp = text("", 15, TEXT, false);
+        wText.addView(tvWeatherMain);
+        wText.addView(tvWeatherTemp);
+        wRow.addView(wText, new LinearLayout.LayoutParams(0, -2, 1));
+        info.addView(wRow);
+        tvWeatherDiff = text("", 14, SUB, true);
+        tvWeatherDiff.setPadding(0, dp(8), 0, 0);
+        info.addView(tvWeatherDiff);
+        tvWeatherComment = text("", 13, SUB, false);
+        tvWeatherComment.setPadding(0, dp(4), 0, 0);
+        info.addView(tvWeatherComment);
 
         TextView credit = text("VOICEVOX:ずんだもん", 11, SUB, false);
         credit.setGravity(Gravity.CENTER);

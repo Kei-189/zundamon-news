@@ -35,4 +35,9 @@ public final class Prefs {
     public static String lastNotified(Context c) { return sp(c).getString("last_notified", ""); }
 
     public static void setLastNotified(Context c, String guid) { sp(c).edit().putString("last_notified", guid).apply(); }
+
+    /** 今日の回をもう見つけた日（yyyyMMdd）。見つけた日は朝の再確認をやめる。 */
+    public static String doneDay(Context c) { return sp(c).getString("done_day", ""); }
+
+    public static void setDoneDay(Context c, String day) { sp(c).edit().putString("done_day", day).apply(); }
 }
