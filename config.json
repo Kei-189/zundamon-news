@@ -14,7 +14,7 @@
     "mp3_bitrate": "64k"
   },
   "script": {
-    "target_chars": 2000,
+    "target_chars": 2800,
     "say_when_no_idol_news": false
   },
   "sections": [
