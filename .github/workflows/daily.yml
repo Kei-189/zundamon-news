@@ -1,0 +1,102 @@
+name: 朝のニュース配信
+
+on:
+  schedule:
+    # 毎日 6:15（日本時間）。GitHub の定期実行は混雑時に遅れることがあるので早めに起動する
+    - cron: "15 21 * * *"
+  workflow_dispatch: # Actions 画面の「Run workflow」で手動実行もできる
+
+permissions:
+  contents: write # gh-pages ブランチへの書き込み
+  actions: write # 定期実行が60日で止まらないようにするため
+
+concurrency:
+  group: daily-news
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TZ: Asia/Tokyo
+      PYTHONUNBUFFERED: "1"
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports:
+          - 50021:50021
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 前回までの配信データ（gh-pages）を取得
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git clone --depth 1 --branch gh-pages \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" site \
+            || mkdir -p site
+          rm -rf site/.git
+
+      - name: ニュースを集める
+        run: python scripts/fetch_news.py --state site/state/reported.json
+
+      - name: Claude Code をインストール
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: 原稿を書く（Claude）
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          claude -p "$(cat prompts/write_script.md)" \
+            --model sonnet \
+            --max-turns 40 \
+            --allowedTools Read Write WebSearch WebFetch
+          test -s work/script.txt
+          echo "----- 原稿 -----"; cat work/script.txt
+          echo "----- meta -----"; cat work/meta.json || true
+
+      - name: ffmpeg を用意
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: ずんだもんで読み上げる（VOICEVOX）
+        run: python scripts/synthesize.py --engine http://localhost:50021
+
+      - name: Podcast フィードを更新
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [ "${repo,,}" = "${owner}.github.io" ]; then base="https://${owner}.github.io/"; else base="https://${owner}.github.io/${repo}/"; fi
+          python scripts/build_feed.py --base-url "$base"
+          echo "フィード URL: ${base}feed.xml" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: gh-pages に公開
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd site
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "配信 $(date '+%Y-%m-%d %H:%M')"
+          # 履歴を残さず毎回1コミットで上書きする（古い音声でリポジトリが膨らまないように）
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+
+      - name: 定期実行の自動停止を防ぐ
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/daily.yml/enable" || true
+
+      - name: 作業ファイルを保存（原稿の確認・トラブル調査用）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: work-${{ github.run_id }}
+          path: work/
+          retention-days: 7

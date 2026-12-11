@@ -1,0 +1,89 @@
+{
+  "show": {
+    "title": "ずんだもんの朝ニュース",
+    "author": "ずんだもんの朝ニュース",
+    "description": "毎朝7時に届く、駅まで歩きながら聞けるニュースまとめ。経済・海外・国内と、推しアイドルの最新情報をずんだもんが読み上げます。音声：VOICEVOX:ずんだもん",
+    "language": "ja",
+    "keep_days": 7
+  },
+  "voice": {
+    "speaker_id": 3,
+    "speed_scale": 1.1,
+    "pause_sentence_sec": 0.35,
+    "pause_paragraph_sec": 0.9,
+    "mp3_bitrate": "64k"
+  },
+  "script": {
+    "target_chars": 2000,
+    "say_when_no_idol_news": false
+  },
+  "sections": [
+    {
+      "key": "economy",
+      "label": "経済",
+      "count": "3〜4本",
+      "feeds": [
+        "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ja&gl=JP&ceid=JP:ja",
+        "https://news.yahoo.co.jp/rss/topics/business.xml"
+      ]
+    },
+    {
+      "key": "world",
+      "label": "海外の主要ニュース",
+      "count": "3〜4本",
+      "feeds": [
+        "https://news.google.com/rss/headlines/section/topic/WORLD?hl=ja&gl=JP&ceid=JP:ja",
+        "https://news.yahoo.co.jp/rss/topics/world.xml"
+      ]
+    },
+    {
+      "key": "domestic",
+      "label": "国内の主要ニュース",
+      "count": "1〜2本",
+      "feeds": [
+        "https://news.google.com/rss?hl=ja&gl=JP&ceid=JP:ja",
+        "https://news.yahoo.co.jp/rss/topics/top-picks.xml"
+      ]
+    }
+  ],
+  "idols": {
+    "lookback": "3d",
+    "members": [
+      {
+        "name": "CHUU",
+        "reading": "チュウ",
+        "about": "元LOONA（今月の少女）のソロ歌手、本名キム・ジウ",
+        "keywords": ["츄", "CHUU", "チュウ"],
+        "queries": { "ko": ["\"츄\" 가수 OR CHUU"], "ja": ["\"CHUU\""] }
+      },
+      {
+        "name": "H1-KEY",
+        "reading": "ハイキー",
+        "about": "韓国の4人組ガールズグループ（GLG所属）",
+        "keywords": ["하이키", "H1-KEY", "ハイキー"],
+        "queries": { "ko": ["하이키 H1-KEY"], "ja": ["H1-KEY"] }
+      },
+      {
+        "name": "アリン（OH MY GIRL）",
+        "reading": "アリン",
+        "about": "OH MY GIRL（オーマイガール）のメンバー、チェ・イェウォン。女優としても活動",
+        "keywords": ["아린", "アリン", "ARIN"],
+        "queries": { "ko": ["오마이걸 아린"], "ja": ["OH MY GIRL アリン"] }
+      },
+      {
+        "name": "YENA",
+        "reading": "イェナ",
+        "about": "元IZ*ONEのソロ歌手、チェ・イェナ",
+        "keywords": ["예나", "イェナ", "YENA"],
+        "queries": { "ko": ["최예나"], "ja": ["チェ・イェナ"] }
+      },
+      {
+        "name": "WOOAH",
+        "reading": "ウーア",
+        "about": "韓国の5人組ガールズグループ woo!ah!（우아!）",
+        "keywords": ["우아!", "WOOAH", "woo!ah!", "ウーア"],
+        "queries": { "ko": ["\"우아!\" WOOAH OR woo!ah!"], "ja": ["WOOAH ウーア"] }
+      }
+    ]
+  }
+}
