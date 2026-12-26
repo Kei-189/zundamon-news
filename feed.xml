@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ずんだもんの朝ニュース</title>
+    <link>https://kei-189.github.io/zundamon-news/</link>
+    <atom:link href="https://kei-189.github.io/zundamon-news/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>毎朝7時に届く、駅まで歩きながら聞けるニュースまとめ。経済・海外・国内と、推しアイドルの最新情報をずんだもんが読み上げます。音声：VOICEVOX:ずんだもん</description>
+    <language>ja</language>
+    <lastBuildDate>Sun, 27 Dec 2026 06:46:34 +0900</lastBuildDate>
+    <itunes:author>ずんだもんの朝ニュース</itunes:author>
+    <itunes:summary>毎朝7時に届く、駅まで歩きながら聞けるニュースまとめ。経済・海外・国内と、推しアイドルの最新情報をずんだもんが読み上げます。音声：VOICEVOX:ずんだもん</itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:category text="News"/>
+    <itunes:block>Yes</itunes:block>
+    <item>
+      <title>12月27日（日）各地で大雪警戒、停戦後のキーウ攻撃 ほか</title>
+      <description>ベネッセなどへの不正アクセス、米半導体規制法案への中国の反発、成田の出国ラッシュ、ウクライナ、エボラ、米国の冬の嵐、ペルー土砂崩れ、大雪、今井記者の解放を求める集会、チュウとイェナの話題をお届けします。</description>
+      <itunes:summary>ベネッセなどへの不正アクセス、米半導体規制法案への中国の反発、成田の出国ラッシュ、ウクライナ、エボラ、米国の冬の嵐、ペルー土砂崩れ、大雪、今井記者の解放を求める集会、チュウとイェナの話題をお届けします。</itunes:summary>
+      <pubDate>Sun, 27 Dec 2026 06:46:34 +0900</pubDate>
+      <guid isPermaLink="false">zundamon-news-2026-12-27-0646</guid>
+      <enclosure url="https://kei-189.github.io/zundamon-news/episodes/2026-12-27-0646.mp3" length="3487532" type="audio/mpeg"/>
+      <itunes:duration>00:07:16</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>12月26日（土）マイナポータル不正アクセス、迎撃ミサイル供与 ほか</title>
+      <description>マイナポータルとゆうちょ銀行の情報漏えい、住宅ローン対策、ホンダと日産の電池連携検討、冬のボーナス、米国の迎撃ミサイル供与、ロシアの徴兵、キューバ、コンゴの洪水、自由党発足、新潟の大雪と、チュウ、アリンの話題をお届けします。</description>
+      <itunes:summary>マイナポータルとゆうちょ銀行の情報漏えい、住宅ローン対策、ホンダと日産の電池連携検討、冬のボーナス、米国の迎撃ミサイル供与、ロシアの徴兵、キューバ、コンゴの洪水、自由党発足、新潟の大雪と、チュウ、アリンの話題をお届けします。</itunes:summary>
+      <pubDate>Sat, 26 Dec 2026 06:49:05 +0900</pubDate>
+      <guid isPermaLink="false">zundamon-news-2026-12-26-0649</guid>
+      <enclosure url="https://kei-189.github.io/zundamon-news/episodes/2026-12-26-0649.mp3" length="3586412" type="audio/mpeg"/>
+      <itunes:duration>00:07:28</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>12月25日（金）NYダウ反発、JT大型買収に前進 ほか</title>
+      <description>NYダウ432ドル高、今年度の税収、JTの英たばこ大手買収案、日産とホンダの資本提携再浮上、ロシアの入国禁止措置、クリスマス停戦、パキスタンの自爆テロ、国連暫定事務総長、北陸の大雪予想、韓鶴子総裁の二審判決、アイドル情報をお届けします。</description>
+      <itunes:summary>NYダウ432ドル高、今年度の税収、JTの英たばこ大手買収案、日産とホンダの資本提携再浮上、ロシアの入国禁止措置、クリスマス停戦、パキスタンの自爆テロ、国連暫定事務総長、北陸の大雪予想、韓鶴子総裁の二審判決、アイドル情報をお届けします。</itunes:summary>
+      <pubDate>Fri, 25 Dec 2026 06:50:00 +0900</pubDate>
+      <guid isPermaLink="false">zundamon-news-2026-12-25-0650</guid>
+      <enclosure url="https://kei-189.github.io/zundamon-news/episodes/2026-12-25-0650.mp3" length="3459308" type="audio/mpeg"/>
+      <itunes:duration>00:07:12</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>12月24日（木）トヨタと日産が提携交渉、日経816円安 ほか</title>
+      <description>トヨタと日産の提携交渉、日経平均816円安、米物価と円安、来年度予算案、ロシアとウクライナのクリスマス停戦、フィンランドの飛行物体撃墜、中国のMERS、フィリピンの新副大統領、京成線の脱線、出産無償化、チュウとイェナの話題を紹介します。</description>
+      <itunes:summary>トヨタと日産の提携交渉、日経平均816円安、米物価と円安、来年度予算案、ロシアとウクライナのクリスマス停戦、フィンランドの飛行物体撃墜、中国のMERS、フィリピンの新副大統領、京成線の脱線、出産無償化、チュウとイェナの話題を紹介します。</itunes:summary>
+      <pubDate>Thu, 24 Dec 2026 06:50:44 +0900</pubDate>
+      <guid isPermaLink="false">zundamon-news-2026-12-24-0650</guid>
+      <enclosure url="https://kei-189.github.io/zundamon-news/episodes/2026-12-24-0650.mp3" length="3447980" type="audio/mpeg"/>
+      <itunes:duration>00:07:11</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>12月23日（水）原油94ドル台、定数削減成立へ ほか</title>
+      <description>エヌビディア格下げ、介護報酬の引き上げ調整、日本のGDP世界4位、岩手の民放2局統合、ホルムズ海峡の緊張と原油高、米ウクライナ電話会談、イスラエル首相の会談、米赤十字本部ビルの売却、衆院定数削減法案、年末寒波、アイドル情報を紹介します。</description>
+      <itunes:summary>エヌビディア格下げ、介護報酬の引き上げ調整、日本のGDP世界4位、岩手の民放2局統合、ホルムズ海峡の緊張と原油高、米ウクライナ電話会談、イスラエル首相の会談、米赤十字本部ビルの売却、衆院定数削減法案、年末寒波、アイドル情報を紹介します。</itunes:summary>
+      <pubDate>Wed, 23 Dec 2026 06:50:42 +0900</pubDate>
+      <guid isPermaLink="false">zundamon-news-2026-12-23-0650</guid>
+      <enclosure url="https://kei-189.github.io/zundamon-news/episodes/2026-12-23-0650.mp3" length="3412652" type="audio/mpeg"/>
+      <itunes:duration>00:07:06</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>12月22日（火）予算150兆円超へ、情報漏えいの恐れ ほか</title>
+      <description>日経平均とNYダウの続伸、来年度予算案150兆円超、勤務間インターバル義務化案、情報漏えい、ウクライナ大統領選、ホルムズ海峡、レバノン爆発捜査、北海道の大雪の可能性、月探査機SLIMの発見、チュウとイェナの話題を紹介します。</description>
+      <itunes:summary>日経平均とNYダウの続伸、来年度予算案150兆円超、勤務間インターバル義務化案、情報漏えい、ウクライナ大統領選、ホルムズ海峡、レバノン爆発捜査、北海道の大雪の可能性、月探査機SLIMの発見、チュウとイェナの話題を紹介します。</itunes:summary>
+      <pubDate>Tue, 22 Dec 2026 06:54:26 +0900</pubDate>
+      <guid isPermaLink="false">zundamon-news-2026-12-22-0654</guid>
+      <enclosure url="https://kei-189.github.io/zundamon-news/episodes/2026-12-22-0654.mp3" length="3519404" type="audio/mpeg"/>
+      <itunes:duration>00:07:20</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>12月21日（月）AI株安4.5兆ドル消失、関東で大雪おそれ ほか</title>
+      <description>AI株安で米市場から4.5兆ドルが消えた件、中国のレアアース磁石の対日輸出低迷、MUFGの貯蓄預金再開、イーホンの情報流出のおそれを紹介。海外ではイスラエルの抗議デモ、クリミア橋攻撃、セルビア爆発、イラン車爆発、国内では内閣支持率と陸自隊員死亡事件、アイドル情報も。</description>
+      <itunes:summary>AI株安で米市場から4.5兆ドルが消えた件、中国のレアアース磁石の対日輸出低迷、MUFGの貯蓄預金再開、イーホンの情報流出のおそれを紹介。海外ではイスラエルの抗議デモ、クリミア橋攻撃、セルビア爆発、イラン車爆発、国内では内閣支持率と陸自隊員死亡事件、アイドル情報も。</itunes:summary>
+      <pubDate>Mon, 21 Dec 2026 06:58:01 +0900</pubDate>
+      <guid isPermaLink="false">zundamon-news-2026-12-21-0658</guid>
+      <enclosure url="https://kei-189.github.io/zundamon-news/episodes/2026-12-21-0658.mp3" length="3173996" type="audio/mpeg"/>
+      <itunes:duration>00:06:37</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>12月20日（日）冷蔵庫部品で最大2230万台、年末年始停戦 ほか</title>
+      <description>ニデック子会社の冷蔵庫部品が基準値超え、住宅ローンと利上げ、働く60代の不安、ランチ忘年会を紹介します。海外はウクライナの年末年始停戦、米朝首脳会談への意欲、国連事務総長選び、ニューヨークの道路陥没。国内は北海道東方沖地震、関東の雪、防衛予算案です。</description>
+      <itunes:summary>ニデック子会社の冷蔵庫部品が基準値超え、住宅ローンと利上げ、働く60代の不安、ランチ忘年会を紹介します。海外はウクライナの年末年始停戦、米朝首脳会談への意欲、国連事務総長選び、ニューヨークの道路陥没。国内は北海道東方沖地震、関東の雪、防衛予算案です。</itunes:summary>
+      <pubDate>Sun, 20 Dec 2026 07:22:44 +0900</pubDate>
+      <guid isPermaLink="false">zundamon-news-2026-12-20-0722</guid>
+      <enclosure url="https://kei-189.github.io/zundamon-news/episodes/2026-12-20-0722.mp3" length="3112172" type="audio/mpeg"/>
+      <itunes:duration>00:06:29</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+  </channel>
+</rss>
